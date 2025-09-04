@@ -22,7 +22,7 @@
 
 buildPythonPackage rec {
   pname = "home-assistant-intents";
-  version = "2025.7.30";
+  version = "2025.8.29";
   pyproject = true;
 
   disabled = pythonOlder "3.9";
@@ -32,7 +32,7 @@ buildPythonPackage rec {
     repo = "intents-package";
     rev = "refs/tags/${version}";
     fetchSubmodules = true;
-    hash = "sha256-eXEZNeEWeTFFwnMuDS9HqTGmqQ23NN5WTiklhcoOWbg=";
+    hash = "sha256-vEgarkGZ8pawqid+ADkovLbED5zzChZhqSB75l0lL/s=";
   };
 
   build-system = [
@@ -61,9 +61,6 @@ buildPythonPackage rec {
   enabledTestPaths = [
     "intents/tests"
   ];
-
-  # requires hassil 3.0.0, but Home Assistant is stuck on 2.2.3
-  doCheck = false;
 
   meta = with lib; {
     changelog = "https://github.com/home-assistant/intents/releases/tag/${version}";
